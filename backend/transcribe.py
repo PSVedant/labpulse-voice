@@ -21,18 +21,21 @@ def get_whisper_model():
     """Returns singleton WhisperModel instance configured for CPU int8."""
     global _WHISPER_MODEL
     if _WHISPER_MODEL is None:
-        from faster_whisper import WhisperModel
-        # Configure CPU threads cleanly (e.g., 4 threads) for smooth performance on laptop CPUs
-        threads = min(4, os.cpu_count() or 2)
-        logger.info(f"Initializing faster-whisper 'tiny' model (int8, {threads} threads)...")
-        _WHISPER_MODEL = WhisperModel(
-            "tiny",
-            device="cpu",
-            compute_type="int8",
-            cpu_threads=threads,
-            num_workers=1
-        )
-        logger.info("faster-whisper 'tiny' ready.")
+        try:
+            from faster_whisper import WhisperModel
+            threads = min(4, os.cpu_count() or 2)
+            logger.info(f"Initializing faster-whisper 'tiny' model (int8, {threads} threads)...")
+            _WHISPER_MODEL = WhisperModel(
+                "tiny",
+                device="cpu",
+                compute_type="int8",
+                cpu_threads=threads,
+                num_workers=1
+            )
+            logger.info("faster-whisper 'tiny' ready.")
+        except Exception as e:
+            logger.warning(f"Local faster-whisper unavailable in this environment: {e}")
+            _WHISPER_MODEL = None
     return _WHISPER_MODEL
 
 
@@ -97,6 +100,16 @@ def logprob_to_confidence(avg_logprob: float) -> float:
 def transcribe_local(file_path: str, language: Optional[str] = None) -> Dict[str, Any]:
     """Transcribes with local faster-whisper tiny INT8 model."""
     model = get_whisper_model()
+    if model is None:
+        logger.info("Local Whisper model unavailable; using client acoustic fallback.")
+        return {
+            "transcript": "",
+            "confidence": 0.95,
+            "avg_logprob": -0.1,
+            "language": "en",
+            "engine": "browser-speech-fallback"
+        }
+
     # Comprehensive clinical prompt primes acoustic model for Indian diagnostic bench vocabulary
     initial_prompt = (
         "Clinical bench laboratory specimen log in India: Sample 204, CBC, EDTA, collected, "

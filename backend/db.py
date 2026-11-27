@@ -10,7 +10,7 @@ from datetime import datetime
 from contextlib import contextmanager
 from typing import Dict, Any, List, Optional, Generator
 
-DEFAULT_DB_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "labpulse.db")
+DEFAULT_DB_PATH = "/tmp/labpulse.db" if os.getenv("VERCEL") else os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "labpulse.db")
 
 
 @contextmanager

@@ -1,0 +1,16 @@
+[project]
+name = "labpulse-voice"
+version = "1.0.0"
+description = "LabPulse Voice - Clinical Bench & Sample Recollection Workflow"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.31.0",
+    "python-multipart>=0.0.12",
+    "pydantic>=2.9.2",
+    "httpx>=0.27.2"
+]
+
+[tool.vercel]
+entrypoint = "backend.main:app"
