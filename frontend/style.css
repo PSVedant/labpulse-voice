@@ -1,0 +1,925 @@
+/* ==========================================================================
+   LabPulse Voice — "Ease Health" Botanical Greenhouse on Cream Paper
+   Strict Flat Design System (Zero Elevation Shadows, Layered Tints Only)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Strict Palette Colors */
+  --bg-cream: #fffefc;           /* Cream Paper */
+  --panel-keylime: #e1f4df;       /* Keylime Wash */
+  --tint-mint: #cfe7d3;           /* Mint Veil */
+  --panel-sage: #b1dbb8;          /* Sage Mist */
+  --panel-slate: #b6ced5;         /* Slate Hush */
+  --ink-forest: #0f3e17;          /* Forest Ink */
+  --ink-forest-hover: #0c2f10;    /* Dark Forest Hover */
+  --text-charcoal: #222222;       /* Charcoal */
+  --text-muted: #555555;          /* Muted Charcoal */
+  --border-mist: #efeeeb;         /* Border Mist */
+  --border-mint: #c0dec6;         /* Mint Border */
+  
+  /* Status & Warning Tints (Flat) */
+  --amber-wash: #fff8e6;
+  --amber-border: #f3c267;
+  --amber-ink: #854d0e;
+  
+  --red-wash: #fdf2f2;
+  --red-border: #f8b4b4;
+  --red-ink: #9b1c1c;
+  
+  --green-pill-bg: #e1f4df;
+  --green-pill-ink: #0f3e17;
+
+  /* Typography Variables */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Border Radii */
+  --radius-card: 14px;
+  --radius-btn: 14px;
+  --radius-pill: 999px;
+  
+  /* Layout Spacing */
+  --container-max-width: 1200px;
+}
+
+/* Universal Reset & Zero Shadow Enforcement */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-shadow: none !important; /* Strict requirement: no drop shadows */
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-charcoal);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Max-width Centered Container */
+.app-container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 32px 24px 64px 24px;
+}
+
+/* ==========================================================================
+   Header & Botanical Brand Bar
+   ========================================================================== */
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-mist);
+  margin-bottom: 32px;
+}
+
+.brand-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-forest);
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 42px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink-forest);
+}
+
+.brand-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 580px;
+  margin-top: 2px;
+}
+
+.header-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  background-color: var(--panel-keylime);
+  color: var(--ink-forest);
+  border: 1px solid var(--border-mint);
+}
+
+.pill-badge.active-indicator::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--ink-forest);
+  display: inline-block;
+}
+
+.toggle-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--bg-cream);
+  padding: 6px 12px;
+  border: 1px solid var(--border-mint);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  color: var(--ink-forest);
+  font-weight: 500;
+}
+
+/* Custom Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: var(--tint-mint);
+  border-radius: 20px;
+  transition: 0.2s ease;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: 0.2s ease;
+}
+
+input:checked + .slider {
+  background-color: var(--ink-forest);
+}
+
+input:checked + .slider:before {
+  transform: translateX(16px);
+}
+
+/* ==========================================================================
+   Metrics Summary Ribbon
+   ========================================================================== */
+.metrics-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.metric-card {
+  background-color: var(--panel-keylime);
+  border: 1px solid var(--border-mint);
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric-card.accent-slate {
+  background-color: var(--panel-slate);
+  border-color: #a3bec7;
+}
+
+.metric-card.accent-sage {
+  background-color: var(--panel-sage);
+  border-color: #9eccaa;
+}
+
+.metric-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-forest);
+}
+
+.metric-value {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 38px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink-forest);
+}
+
+/* ==========================================================================
+   Clinical Bench Voice Interaction Arena
+   ========================================================================== */
+.bench-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 28px;
+  margin-bottom: 40px;
+}
+
+.surface-panel {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-mint);
+  border-radius: var(--radius-card);
+  padding: 32px;
+}
+
+.surface-panel.wash-keylime {
+  background-color: var(--panel-keylime);
+}
+
+.surface-panel.wash-sage {
+  background-color: var(--panel-sage);
+}
+
+.surface-panel.wash-slate {
+  background-color: var(--panel-slate);
+}
+
+.panel-header {
+  margin-bottom: 24px;
+}
+
+.panel-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink-forest);
+  margin-top: 4px;
+}
+
+/* Audio Recording Station */
+.record-station {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-cream);
+  border: 1.5px dashed var(--tint-mint);
+  border-radius: var(--radius-card);
+  padding: 36px 20px;
+  margin-bottom: 24px;
+  text-align: center;
+  gap: 16px;
+}
+
+.mic-button {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background-color: var(--ink-forest);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.mic-button:hover {
+  background-color: var(--ink-forest-hover);
+}
+
+.mic-button.recording {
+  background-color: var(--red-ink);
+  animation: pulse-ring 1.5s infinite;
+}
+
+@keyframes pulse-ring {
+  0% { outline: 0px solid rgba(155, 28, 28, 0.4); }
+  50% { outline: 12px solid rgba(155, 28, 28, 0.15); }
+  100% { outline: 0px solid rgba(155, 28, 28, 0); }
+}
+
+.record-status-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-forest);
+}
+
+.record-timer {
+  font-family: monospace;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Engine and Audio Upload Bar */
+.control-subrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.select-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.select-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-forest);
+}
+
+.clean-select {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-mint);
+  color: var(--ink-forest);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Quick Speech Suggestion Chips */
+.chips-container {
+  margin-top: 18px;
+}
+
+.chips-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-forest);
+  margin-bottom: 8px;
+}
+
+.chips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prompt-chip {
+  background-color: #ffffff;
+  border: 1px solid var(--border-mint);
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  font-size: 12.5px;
+  color: var(--ink-forest);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.prompt-chip:hover {
+  background-color: var(--tint-mint);
+}
+
+.prompt-chip .chip-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink-forest);
+  opacity: 0.75;
+}
+
+/* Live Audio Transcript Box */
+.live-preview-box {
+  background-color: #ffffff;
+  border: 1px solid var(--border-mint);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  margin-top: 18px;
+  font-size: 13.5px;
+  color: var(--text-charcoal);
+  min-height: 60px;
+}
+
+/* ==========================================================================
+   Confirmation Card & Clinical Rule Engine
+   ========================================================================== */
+.card-header-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.confidence-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--panel-keylime);
+  color: var(--ink-forest);
+  border: 1px solid var(--border-mint);
+}
+
+/* AMBER Rule Warnings Banner */
+.rule-warnings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.rule-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-card);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.rule-alert.amber {
+  background-color: var(--amber-wash);
+  border: 1px solid var(--amber-border);
+  color: var(--amber-ink);
+}
+
+.rule-alert.red {
+  background-color: var(--red-wash);
+  border: 1px solid var(--red-border);
+  color: var(--red-ink);
+}
+
+.rule-alert-icon {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Form Fields Grid */
+.clinical-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.field-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-forest);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.inferred-pill {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: var(--panel-slate);
+  color: #113642;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+
+.clean-input, .clean-textarea {
+  background-color: #ffffff;
+  border: 1px solid var(--border-mint);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--text-charcoal);
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.clean-input:focus, .clean-textarea:focus {
+  border-color: var(--ink-forest);
+}
+
+.clean-textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+/* Action CTAs */
+.card-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.primary-btn {
+  background-color: var(--ink-forest);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.primary-btn:hover {
+  background-color: var(--ink-forest-hover);
+}
+
+.secondary-btn {
+  background-color: #ffffff;
+  color: var(--ink-forest);
+  border: 1px solid var(--border-mint);
+  border-radius: var(--radius-btn);
+  padding: 13px 20px;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.secondary-btn:hover {
+  background-color: var(--panel-keylime);
+}
+
+/* ==========================================================================
+   Tabs Navigation & Detailed Workspaces
+   ========================================================================== */
+.workspace-section {
+  margin-top: 48px;
+  border-top: 1px solid var(--border-mist);
+  padding-top: 36px;
+}
+
+.tabs-nav {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-mint);
+  padding-bottom: 12px;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-btn.active {
+  background-color: var(--ink-forest);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tab-badge {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--panel-keylime);
+  color: var(--ink-forest);
+}
+
+.tab-btn.active .tab-badge {
+  background-color: #ffffff;
+  color: var(--ink-forest);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Ledger Filter Pills */
+.filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-pill {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-mint);
+  color: var(--ink-forest);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-pill.active {
+  background-color: var(--panel-keylime);
+  border-color: var(--ink-forest);
+  font-weight: 600;
+}
+
+/* Clean Flat Clinical Table */
+.table-wrapper {
+  background-color: #ffffff;
+  border: 1px solid var(--border-mint);
+  border-radius: var(--radius-card);
+  overflow-x: auto;
+}
+
+.clinical-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13.5px;
+}
+
+.clinical-table th {
+  background-color: var(--panel-keylime);
+  color: var(--ink-forest);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-mint);
+}
+
+.clinical-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-mist);
+  color: var(--text-charcoal);
+}
+
+.clinical-table tr:last-child td {
+  border-bottom: none;
+}
+
+.clinical-table tr:hover td {
+  background-color: var(--bg-cream);
+}
+
+/* Status Badges */
+.status-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.status-pill.collected {
+  background-color: var(--panel-keylime);
+  color: var(--ink-forest);
+}
+
+.status-pill.rejected {
+  background-color: var(--amber-wash);
+  color: var(--amber-ink);
+  border: 1px solid var(--amber-border);
+}
+
+.status-pill.dispatched {
+  background-color: var(--panel-slate);
+  color: #113642;
+}
+
+/* Empty State Guide */
+.empty-state {
+  padding: 48px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.empty-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  color: var(--ink-forest);
+}
+
+.empty-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 500px;
+  line-height: 1.5;
+}
+
+/* Recollection Queue Cards */
+.recollection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+.recollection-card {
+  background-color: #ffffff;
+  border: 1px solid var(--amber-border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.recollection-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.whatsapp-box {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-mint);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-charcoal);
+  white-space: pre-wrap;
+  max-height: 130px;
+  overflow-y: auto;
+}
+
+.copy-btn {
+  background-color: var(--panel-keylime);
+  border: 1px solid var(--border-mint);
+  color: var(--ink-forest);
+  border-radius: var(--radius-btn);
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+}
+
+.copy-btn:hover {
+  background-color: var(--ink-forest);
+  color: #ffffff;
+}
+
+/* Audit Log List */
+.audit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.audit-item {
+  background-color: #ffffff;
+  border: 1px solid var(--border-mint);
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.audit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.audit-id {
+  font-weight: 600;
+  color: var(--ink-forest);
+}
+
+.audit-timestamp {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.audit-speech {
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--text-charcoal);
+  background-color: var(--bg-cream);
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-left: 3px solid var(--panel-sage);
+}
+
+.audit-edits-tag {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--amber-ink);
+  background-color: var(--amber-wash);
+  padding: 4px 8px;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+/* Toast Notification */
+.toast-notice {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: var(--ink-forest);
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: var(--radius-btn);
+  font-size: 13.5px;
+  font-weight: 500;
+  display: none;
+  z-index: 1000;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .bench-grid {
+    grid-template-columns: 1fr;
+  }
+  .metrics-ribbon {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
